@@ -174,9 +174,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // 节拍器按钮点击事件
-    metronomeBtn.addEventListener('click', function() {
-        toggleMetronome();
-    });
+    if (metronomeBtn) {
+        metronomeBtn.addEventListener('click', function() {
+            toggleMetronome();
+        });
+    }
     
     // 播放按钮点击事件
     playBtn.addEventListener('click', function() {
@@ -218,6 +220,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // 信息按钮点击事件
     infoBtn.addEventListener('click', function() {
         infoPopup.classList.toggle('show');
+    });
+    
+    // 点击弹窗外部关闭弹窗
+    infoPopup.addEventListener('click', function(e) {
+        if (e.target === infoPopup) {
+            infoPopup.classList.remove('show');
+        }
     });
     
     // 计时器选项
@@ -333,6 +342,11 @@ document.addEventListener('DOMContentLoaded', function() {
         
         historyList.innerHTML = '';
         
+        if (records.length === 0) {
+            historyList.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">暂无跑步记录</div>';
+            return;
+        }
+        
         records.forEach(record => {
             const date = new Date(record.date);
             const dateStr = `${date.getMonth() + 1}月${date.getDate()}日 ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
@@ -346,7 +360,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div class="history-date">${dateStr}</div>
                     <div class="history-details">${record.distance}km 跑步 · ${paceMin}'${paceSec.toString().padStart(2, '0')}"</div>
                 </div>
-                <div class="history-duration">0:${record.duration.toString().padStart(2, '0')}</div>
+                <div class="history-duration">${Math.floor(record.duration / 60)}:${(record.duration % 60).toString().padStart(2, '0')}</div>
             `;
             historyList.appendChild(historyItem);
         });

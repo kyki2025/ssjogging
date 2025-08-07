@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超慢跑助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="app-logo">
+                <img src="logo.svg" alt="超慢跑助手">
+            </div>
+            <h1>超慢跑助手</h1>
+            <p class="app-subtitle">科学节奏，智能跑步</p>
+        </div>
+
+        <!-- 步频控制面板 -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <span class="icon"><i class="fas fa-bolt"></i></span>
+                <h2>步频控制</h2>
+            </div>
+
+            <div class="step-control">
+                <button class="control-btn decrease">−</button>
+                <div class="step-display">
+                    <span id="step-value">180</span>
+                </div>
+                <button class="control-btn increase">+</button>
+            </div>
+
+            <div class="step-unit">步/分钟</div>
+            <div class="step-range">范围: 100-300</div>
+
+            <div class="quick-settings">
+                <h3>快速设置</h3>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-value="170">170</button>
+                    <button class="preset-btn active" data-value="180">180</button>
+                    <button class="preset-btn" data-value="190">190</button>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <span class="check-icon"><i class="fas fa-check"></i></span>
+                <h3>推荐范围</h3>
+                <p>超慢跑最佳节奏 (170-190 步/分钟)</p>
+            </div>
+        </div>
+
+        <!-- 节拍器面板 -->
+        <div class="metronome-panel">
+            <div class="panel-header">
+                <span class="icon"><i class="fas fa-music"></i></span>
+                <h2>节拍器</h2>
+            </div>
+
+            <div class="metronome-control">
+                <button id="metronome-btn">
+                    <div class="metronome-circle">
+                        <div class="metronome-inner"></div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="bpm-display">
+                <span id="bpm-value">180</span>
+                <div class="bpm-label">BPM</div>
+            </div>
+            
+            <div class="metronome-status">已停止</div>
+
+            <button id="play-btn" class="play-btn">
+                <i class="fas fa-play"></i>
+            </button>
+
+            <div class="sound-settings">
+                <h3>节拍设置</h3>
+                <div class="sound-options">
+                    <button class="sound-btn" data-sound="click">
+                        <i class="fas fa-drum"></i>
+                        <span>鼓点</span>
+                    </button>
+                    <button class="sound-btn active" data-sound="beep">
+                        <i class="fas fa-bell"></i>
+                        <span>铃声</span>
+                    </button>
+                    <button class="sound-btn" data-sound="wood">
+                        <i class="fas fa-tree"></i>
+                        <span>木鱼</span>
+                    </button>
+                    <button class="sound-btn" data-sound="clap">
+                        <i class="fas fa-hands"></i>
+                        <span>拍手</span>
+                    </button>
+                    <button class="sound-btn" data-sound="tick">
+                        <i class="fas fa-clock"></i>
+                        <span>滴答</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="volume-control">
+                <i class="fas fa-volume-down"></i>
+                <input type="range" id="volume-slider" min="0" max="100" value="60">
+                <span class="volume-value">60%</span>
+            </div>
+
+            <button class="info-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>跑步科普</span>
+            </button>
+
+            <div class="info-popup">
+                <h4>超慢跑的科学依据</h4>
+                <p>超慢跑是一种以较低强度、较高步频进行的跑步方式。研究表明，保持170-190步/分钟的步频可以减少关节冲击力，提高跑步效率，降低受伤风险。</p>
+                <p>同时，超慢跑能够有效提高有氧能力，促进脂肪燃烧，适合长期坚持的健康跑步方式。</p>
+            </div>
+        </div>
+
+        <!-- 跑步计时器面板 -->
+        <div class="timer-panel">
+            <div class="panel-header">
+                <span class="icon"><i class="fas fa-stopwatch"></i></span>
+                <h2>跑步计时器</h2>
+            </div>
+
+            <div class="timer-options">
+                <button class="timer-option" data-time="15">15分钟</button>
+                <button class="timer-option" data-time="30">30分钟</button>
+                <button class="timer-option" data-time="45">45分钟</button>
+                <button class="timer-option" data-time="60">60分钟</button>
+                <button class="timer-option" data-time="90">90分钟</button>
+                <button class="timer-option" data-time="120">120分钟</button>
+            </div>
+
+            <div class="custom-timer">
+                <h3>自定义时间 (分钟)</h3>
+                <input type="number" id="custom-time" value="15" min="1" max="180">
+            </div>
+
+            <button id="start-run-btn" class="start-run-btn">
+                <i class="fas fa-running"></i>
+                <span>开始跑步</span>
+            </button>
+        </div>
+
+        <!-- 跑步统计面板 -->
+        <div class="stats-panel">
+            <div class="panel-header">
+                <span class="icon"><i class="fas fa-chart-line"></i></span>
+                <h2>跑步统计</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">14</div>
+                    <div class="stat-label">总公里数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">08:21</div>
+                    <div class="stat-label">总时长</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1212</div>
+                    <div class="stat-label">总步数</div>
+                </div>
+                <div class="stat-card highlight">
+                    <div class="stat-value">180</div>
+                    <div class="stat-label">平均SPM</div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3>最近记录</h3>
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-date">8月7日 07:50</div>
+                            <div class="history-details">3km 跑步 · 5'30"</div>
+                        </div>
+                        <div class="history-duration">0:11</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-date">8月6日 15:37</div>
+                            <div class="history-details">5km 跑步 · 5'15"</div>
+                        </div>
+                        <div class="history-duration">0:53</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-date">8月4日 10:20</div>
+                            <div class="history-details">3km 跑步 · 5'15"</div>
+                        </div>
+                        <div class="history-duration">0:28</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-date">8月2日 10:18</div>
+                            <div class="history-details">2km 跑步 · 5'30"</div>
+                        </div>
+                        <div class="history-duration">0:21</div>
+                    </div>
+                    <div class="history-item">
+                        <div class="history-info">
+                            <div class="history-date">8月1日 09:29</div>
+                            <div class="history-details">1km 跑步 · 5'10"</div>
+                        </div>
+                        <div class="history-duration">0:12</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-footer">
+            <p>超慢跑 · 让跑步更科学更有效</p>
+            <p class="version">版本号: 1.0.0 (2025.8.7)</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
